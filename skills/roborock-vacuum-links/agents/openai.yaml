@@ -1,0 +1,3 @@
+display_name: Roborock Vacuum Library
+short_description: Scrape Roborock vacuum cards, download details, OCR images, and compile the product catalog.
+default_prompt: Rebuild the Roborock vacuum dataset end to end by scraping the listing page, downloading each product detail payload and images, OCRing the downloaded images, and compiling the final Chinese CSV catalog. Keep the product table feature-rich and the SKU table narrow.

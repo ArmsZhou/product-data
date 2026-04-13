@@ -1,0 +1,12 @@
+{
+  "name": "product-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/extract_vacuum_links.mjs",
+    "fetch:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/fetch_links.mjs",
+    "download:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/download_details.mjs",
+    "ocr:roborock-vacuum-images": "node skills/roborock-vacuum-links/scripts/extract_image_text.mjs",
+    "build:roborock-catalog": "node skills/roborock-vacuum-links/scripts/build_product_catalog.mjs"
+  }
+}
