@@ -1,0 +1,3 @@
+display_name: Dreame Vacuum Library
+short_description: Scrape Dreame robot vacuum products, download detail pages and images, OCR assets, and build a catalog.
+default_prompt: Rebuild the Dreame robot vacuum dataset end to end by scraping the official product listing, downloading each product detail page and images, OCRing the downloaded images, and compiling the final Chinese CSV catalog. Keep the product table rich even if the site exposes little SKU structure.

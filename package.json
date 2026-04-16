@@ -3,10 +3,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "extract:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/extract_vacuum_links.mjs",
-    "fetch:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/fetch_links.mjs",
-    "download:roborock-vacuum-links": "node skills/roborock-vacuum-links/scripts/download_details.mjs",
-    "ocr:roborock-vacuum-images": "node skills/roborock-vacuum-links/scripts/extract_image_text.mjs",
-    "build:roborock-catalog": "node skills/roborock-vacuum-links/scripts/build_product_catalog.mjs"
+    "extract:roborock-vacuum-official-product-scraper": "node skills/roborock-vacuum-official-product-scraper/scripts/extract_vacuum_links.mjs",
+    "fetch:roborock-vacuum-official-product-scraper": "node skills/roborock-vacuum-official-product-scraper/scripts/fetch_links.mjs",
+    "download:roborock-vacuum-official-product-scraper": "node skills/roborock-vacuum-official-product-scraper/scripts/download_details.mjs",
+    "extract:dreame-vacuum-official-product-scraper": "node skills/dreame-vacuum-official-product-scraper/scripts/extract_vacuum_links.mjs",
+    "fetch:dreame-vacuum-official-product-scraper": "node skills/dreame-vacuum-official-product-scraper/scripts/fetch_links.mjs",
+    "download:dreame-vacuum-official-product-scraper": "node skills/dreame-vacuum-official-product-scraper/scripts/download_details.mjs",
+    "extract:ecovacs-deebot-official-product-scraper": "node skills/ecovacs-deebot-official-product-scraper/scripts/extract_vacuum_links.mjs",
+    "fetch:ecovacs-deebot-official-product-scraper": "node skills/ecovacs-deebot-official-product-scraper/scripts/fetch_links.mjs",
+    "download:ecovacs-deebot-official-product-scraper": "node skills/ecovacs-deebot-official-product-scraper/scripts/download_details.mjs",
+    "ocr:ecovacs-deebot-images": "node skills/ecovacs-deebot-official-product-scraper/scripts/extract_image_text.mjs",
+    "build:ecovacs-catalog": "node skills/ecovacs-deebot-official-product-scraper/scripts/build_product_catalog.mjs",
+    "ocr:dreame-vacuum-images": "node skills/dreame-vacuum-official-product-scraper/scripts/extract_image_text.mjs",
+    "build:dreame-catalog": "node skills/dreame-vacuum-official-product-scraper/scripts/build_product_catalog.mjs",
+    "ocr:roborock-vacuum-images": "node skills/roborock-vacuum-official-product-scraper/scripts/extract_image_text.mjs",
+    "build:roborock-catalog": "node skills/roborock-vacuum-official-product-scraper/scripts/build_product_catalog.mjs",
+    "build:roborock-product-catalog-products": "npm run build:roborock-catalog",
+    "build:dreame-product-catalog-products": "npm run build:dreame-catalog",
+    "build:ecovacs-product-catalog-products": "npm run build:ecovacs-catalog",
+    "merge:product-catalog-products": "node scripts/merge_product_catalog_products.mjs",
+    "build:product-catalog-products": "node scripts/build_product_catalog_products.mjs"
   }
 }

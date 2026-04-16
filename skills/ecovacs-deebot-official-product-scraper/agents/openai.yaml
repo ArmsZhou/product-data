@@ -1,0 +1,3 @@
+display_name: Ecovacs DEEBOT Library
+short_description: Call the Ecovacs mall DEEBOT listing API, download detail HTML and images, and prepare the dataset for OCR and catalog building.
+default_prompt: Rebuild the Ecovacs DEEBOT dataset end to end from the official mall listing at https://mall.ecovacs.cn/deebot-list.html by calling the mall goods list API, downloading each product detail page and images, and preparing the output structure for later OCR and Chinese catalog compilation. Keep the source list faithful to the official mall site.

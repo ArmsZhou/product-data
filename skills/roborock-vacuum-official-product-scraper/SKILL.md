@@ -1,5 +1,5 @@
 ---
-name: roborock-vacuum-links
+name: roborock-vacuum-official-product-scraper
 description: Build a Roborock CN vacuum product library by scraping listing cards from https://cn.roborock.com/product?type=vacuum, downloading product detail assets from mall.roborock.com, OCRing product images, and compiling a Chinese CSV catalog from product-info.json plus OCR-extracted features.
 ---
 
@@ -50,7 +50,7 @@ export PLAYWRIGHT_CLI="/absolute/path/to/playwright_cli.sh"
 
 - OCR is macOS-only in the current implementation.
 - `swift` must be available on `PATH`.
-- Swift/Clang caches are written under `output/.swift-cache/` to avoid permission issues in restricted environments.
+- Swift/Clang caches are written under `output/roborock/.swift-cache/` to avoid permission issues in restricted environments.
 - If OCR becomes unstable, lower parallelism:
 
 ```bash
@@ -59,17 +59,17 @@ export OCR_CONCURRENCY=2
 
 ## Workflow
 
-1. Run `scripts/fetch_links.mjs` to capture the rendered vacuum cards from the listing page and write `output/roborock-vacuum-links.json`.
-2. Run `scripts/download_details.mjs` to fetch each product's `rock.api.product.info` payload, save `product-info.json`, and download detail images into `output/<title>/`.
-3. Run `scripts/extract_image_text.mjs` to OCR every product image with Apple Vision and write per-product `ocr.txt`.
-4. Run `scripts/build_product_catalog.mjs` to merge `product-info.json` plus `ocr.txt` into:
-   - `output/product_catalog_products.csv`
-   - `output/product_catalog_skus.csv`
+1. Run `scripts/fetch_links.mjs` to capture the rendered vacuum cards from the listing page and write `output/roborock/roborock-vacuum-official-product-scraper.json`.
+2. Run `scripts/download_details.mjs` to fetch each product's `rock.api.product.info` payload, save `product-info.json`, and download detail images into `output/roborock/<title>/`.
+3. Run `scripts/extract_image_text.mjs` to OCR every product image with Apple Vision, write per-product `ocr.txt`, and then automatically rebuild the CSV catalogs so OCR-extracted fields are backfilled immediately.
+4. Run `scripts/build_product_catalog.mjs` if you need to rebuild the catalogs again after adjusting OCR output or extraction rules. It merges `product-info.json` plus `ocr.txt` into:
+   - `output/roborock/product_catalog_products.csv`
+   - `output/roborock/product_catalog_skus.csv`
 
 ## Output rules
 
-- Keep `output/roborock-vacuum-links.json` as the source list of product cards.
-- Keep one directory per product under `output/<title>/`.
+- Keep `output/roborock/roborock-vacuum-official-product-scraper.json` as the source list of product cards.
+- Keep one directory per product under `output/roborock/<title>/`.
 - Save OCR output per product directory in `ocr.txt`.
 - The main table should stay product-focused.
 - The SKU table should only contain SKU-specific fields.

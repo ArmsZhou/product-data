@@ -1,16 +1,21 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { readdirSync, writeFileSync, existsSync, readFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const outputRoot = path.resolve(process.cwd(), 'output');
+const outputRoot = path.resolve(process.cwd(), 'output/ecovacs');
+const dedupedListPath = path.join(outputRoot, 'ecovacs-deebot-official-product-scraper.json');
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const swiftOcrScript = path.join(scriptDir, 'apple_ocr.swift');
 const concurrency = Math.max(1, Number(process.env.OCR_CONCURRENCY || 8));
 const swiftCacheRoot = path.join(outputRoot, '.swift-cache');
 const clangModuleCachePath = path.join(swiftCacheRoot, 'clang-modules');
 const swiftModuleCachePath = path.join(swiftCacheRoot, 'swift-modules');
+
+function normalizeSegment(value) {
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
 
 function runAppleOcr(imagePath) {
   mkdirSync(clangModuleCachePath, { recursive: true });
@@ -43,21 +48,24 @@ async function mapWithConcurrency(items, limit, worker) {
 }
 
 function isImageFile(name) {
-  return /\.(png|jpe?g|webp|gif|avif)$/i.test(name);
+  return /\.(png|jpe?g|webp|gif)$/i.test(name);
+}
+
+function getTargetDirs() {
+  const list = JSON.parse(readFileSync(dedupedListPath, 'utf8'));
+  const models = Array.isArray(list?.list) ? list.list.map(item => normalizeSegment(item.goods_model)).filter(Boolean) : [];
+  return models
+    .map(name => path.join(outputRoot, name))
+    .filter(dir => existsSync(path.join(dir, 'product-assets.json')));
 }
 
 async function main() {
-  const dirs = readdirSync(outputRoot, { withFileTypes: true })
-    .filter(d => d.isDirectory())
-    .map(d => d.name)
-    .filter(name => existsSync(path.join(outputRoot, name, 'product-info.json')));
+  const dirs = getTargetDirs();
 
-  for (const dirName of dirs) {
-    const dir = path.join(outputRoot, dirName);
-    const productInfo = JSON.parse(readFileSync(path.join(dir, 'product-info.json'), 'utf8'));
-    const productName = productInfo?.data?.name || dirName;
+  for (const dir of dirs) {
+    const manifest = JSON.parse(readFileSync(path.join(dir, 'product-assets.json'), 'utf8'));
     const files = readdirSync(dir).filter(isImageFile).sort();
-    const results = await mapWithConcurrency(files, concurrency, async (file) => {
+    const results = await mapWithConcurrency(files, concurrency, async file => {
       try {
         return { file, text: runAppleOcr(path.join(dir, file)) };
       } catch (error) {
@@ -65,13 +73,14 @@ async function main() {
       }
     });
 
-    const lines = [`# ${productName}`, ''];
+    const lines = [`# ${manifest.title || path.basename(dir)}`, ''];
     for (const result of results) {
       lines.push(`## ${result.file}`);
       lines.push(result.text || '(no text detected)');
       lines.push('');
     }
     writeFileSync(path.join(dir, 'ocr.txt'), lines.join('\n'), 'utf8');
+    process.stdout.write(`${manifest.title || path.basename(dir)}: ${results.length} OCR files\n`);
   }
 }
 

@@ -2,9 +2,10 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 
-const outputRoot = path.resolve(process.cwd(), 'output');
+const outputRoot = path.resolve(process.cwd(), 'output/roborock');
 const productsCsv = path.join(outputRoot, 'product_catalog_products.csv');
 const skusCsv = path.join(outputRoot, 'product_catalog_skus.csv');
+const vendorName = 'Roborock';
 
 function csvEscape(value) {
   const s = value == null ? '' : String(value);
@@ -285,18 +286,15 @@ function getProductRows() {
     const ocrText = readText(path.join(dir, 'ocr.txt'));
     const inferred = inferProductAttrs(ocrText);
     const mainUrl = `https://mall.roborock.com/goods/${firstSku.id || data.default_sku_id || data.id || ''}`;
-    const updateAt = toDateTime(data.updated_at || firstSku.updated_at);
+    const skuUpdatedAt = toDateTime(firstSku.updated_at);
 
     rows.push({
+      厂商名称: vendorName,
       产品名称: data.name || '',
-      简称: data.short_name || '',
-      系列: firstSku.series || '',
-      型号: firstSku.material_no || '',
       商品ID: data.id || '',
       商品链接: mainUrl,
-      品类: data.category || '',
       上市状态: data.is_del ? '已下架' : '在售',
-      更新时间: updateAt,
+      'SKU 更新时间': skuUpdatedAt,
 
       是否自清洁: inferred['是否自清洁'],
       是否上下水: inferred['是否上下水'],
@@ -342,6 +340,7 @@ function getProductRows() {
 
     for (const sku of skuList) {
       skuRows.push({
+        厂商名称: vendorName,
         产品名称: data.name || '',
         SKU名称: sku.name || '',
         'SKU ID': sku.id || '',
@@ -351,7 +350,7 @@ function getProductRows() {
         原价: sku.price || '',
         促销价: sku.promote_price || '',
         '是否默认SKU': Number(sku.id) === Number(data.default_sku_id) ? '是' : '否',
-        更新时间: toDateTime(sku.updated_at || data.updated_at),
+        'SKU 更新时间': toDateTime(sku.updated_at),
       });
     }
   }
@@ -372,14 +371,14 @@ function main() {
   const { rows, skuRows } = getProductRows();
 
   const productHeaders = [
-    '产品名称', '简称', '系列', '型号', '商品ID', '商品链接', '品类',
-    '上市状态', '更新时间',
+    '厂商名称', '产品名称', '商品ID', '商品链接',
+    '上市状态', 'SKU 更新时间',
     '是否自清洁', '是否上下水', '基站类型', '自动上下水', '自动添加清洁液', '自动集尘', '自动补水', '自动清洗拖布', '自动烘干', '基站位置自由摆放', '高温自清洁基站', '基站自清洁', '污水箱除臭',
     '吸力', '电池容量', '续航', '导航方式', '智能避障', '物体识别', '语音交互',
     '越障高度', '机身高度', '拖布下压力', '底盘升降', '拖布抬升', '热水擦地', '热水洗布温度', '热风烘干', '热风烘干温度', '边角清洁', '毛发防缠', '边刷毛发防缠', '整机0缠',
     '地毯适配', '地毯纯扫', '地毯加压清扫', '卖点摘要'
   ];
-  const skuHeaders = ['产品名称', 'SKU名称', 'SKU ID', 'SKU链接', '规格', '现价', '原价', '促销价', '是否默认SKU', '更新时间'];
+  const skuHeaders = ['厂商名称', '产品名称', 'SKU名称', 'SKU ID', 'SKU链接', '规格', '现价', '原价', '促销价', '是否默认SKU', 'SKU 更新时间'];
 
   writeCsv(productsCsv, productHeaders, rows);
   writeCsv(skusCsv, skuHeaders, skuRows);

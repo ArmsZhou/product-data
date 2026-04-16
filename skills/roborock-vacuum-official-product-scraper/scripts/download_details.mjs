@@ -3,8 +3,8 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const productInfoBase = 'https://api.roborock.com/v2/rock.api.product.info?id=';
-const outputPath = path.resolve(process.cwd(), 'output/roborock-vacuum-links.json');
-const outputRoot = path.resolve(process.cwd(), 'output');
+const outputRoot = path.resolve(process.cwd(), 'output/roborock');
+const outputPath = path.join(outputRoot, 'roborock-vacuum-official-product-scraper.json');
 
 function sanitizeDirName(name) {
   return name.replace(/[\\/:*?"<>|]/g, '_').trim();

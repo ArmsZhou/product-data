@@ -2,6 +2,7 @@
 
 # Generated data and OCR/cache outputs
 output/
+tmp/
 
 # Local Playwright CLI session data
 .playwright-cli/

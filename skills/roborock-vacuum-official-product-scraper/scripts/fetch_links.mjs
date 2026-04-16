@@ -5,8 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const listUrl = 'https://cn.roborock.com/product?type=vacuum';
-const outputPath = path.resolve(process.cwd(), 'output/roborock-vacuum-links.json');
-const outputRoot = path.resolve(process.cwd(), 'output');
+const outputRoot = path.resolve(process.cwd(), 'output/roborock');
+const outputPath = path.join(outputRoot, 'roborock-vacuum-official-product-scraper.json');
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const bundledPwcli = path.resolve(scriptDir, '../../playwright/scripts/playwright_cli.sh');
 
